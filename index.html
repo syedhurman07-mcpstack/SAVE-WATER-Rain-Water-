@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Har Boond: save water in Karachi</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="loader" aria-hidden="true"><i class="drop"></i></div>
+<nav>
+  <a href="#home" class="logo">Har Boond</a>
+  <a href="#problem">Problem</a><a href="#steps">Save</a><a href="#watch">Video</a><a href="#game">Game</a><a href="#report">Report</a><a href="#admin">Admin</a><a href="#calc">Calculator</a><a href="#pledge">Pledge</a>
+</nav>
+<div id="notice" role="status"></div>
+<header id="home">
+  <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+  <h1>Har boond Karachi ki zindagi hai</h1>
+  <p>Learn how to save water and keep it clean, then try it in a game.</p>
+  <a class="btn" href="#game">Play the game</a>
+  <div class="wave"></div><div class="wave two"></div>
+</header>
+<div class="marquee"><p>Close the tap while brushing 💧 Fix leaking taps 💧 Never throw garbage in drains 💧 Use a bucket to wash your bike 💧</p></div>
+<main>
+<section id="problem" class="reveal">
+  <h2>The city needs more than it gets</h2>
+  <p>Daily supply</p><div class="bar"><span style="width:54%">about 650 MGD</span></div>
+  <p>Daily demand</p><div class="bar need"><span style="width:100%">over 1,200 MGD</span></div>
+  <p><small>Estimate from 2026 news reports. MGD means million gallons per day.</small></p>
+</section>
+<section class="reveal">
+  <h2>What dirties our water?</h2>
+  <p>Tap or hover a card.</p>
+  <div class="grid">
+    <div class="card" tabindex="0"><div><h3>🚽 Sewage</h3><p>Untreated sewage enters drains and the sea. Report broken lines.</p></div></div>
+    <div class="card" tabindex="0"><div><h3>🗑️ Garbage</h3><p>Trash blocks drains, so rain water floods streets. Use a bin.</p></div></div>
+    <div class="card" tabindex="0"><div><h3>🏭 Factory waste</h3><p>Chemicals poison water. Waste must be treated before release.</p></div></div>
+    <div class="card" tabindex="0"><div><h3>🔧 Leaks</h3><p>Old pipes lose clean water and can let dirt in. Report leaks.</p></div></div>
+  </div>
+</section>
+<section id="steps" class="reveal">
+  <h2>Five steps to save water</h2>
+  <div class="panel"><p id="stepText" aria-live="polite"></p>
+    <button onclick="changeStep(-1)">Back</button> <button onclick="changeStep(1)">Next</button></div>
+</section>
+<section id="watch" class="reveal">
+  <h2>Watch and learn</h2>
+  <video controls playsinline preload="none" poster="media/poster.jpg" src="media/water.mp4"></video>
+  <p><small>Video: "7 Ways To Reduce Water Pollution" by eco bravo.</small></p>
+</section>
+<section id="game" class="reveal">
+  <h2>River Rescue</h2>
+  <p>Tap the trash to clean it and earn coins. Do not tap the fish. Spend coins to stop pollution at its source.</p>
+  <p class="hud">🪙 <span id="coins">0</span> &nbsp; ❤️ <span id="lives">3</span> &nbsp; 🗑️ <span id="left">0</span></p>
+  <div class="scene">
+    <svg viewBox="0 0 400 90" role="img" aria-label="Factory, house and trees beside the river">
+      <circle cx="355" cy="25" r="14" fill="#ffd45e"/>
+      <path d="M20 90V45l25 15V45l25 15V20h14v70Z" fill="#8795a1"/>
+      <path d="M170 90V55l30-25 30 25v35Z" fill="#FF6B5E"/><rect x="192" y="68" width="16" height="22" fill="#06283D"/>
+      <path d="M290 90V70M325 90V65" stroke="#8a5a2b" stroke-width="6"/><circle cx="290" cy="58" r="18" fill="#3fae6a"/><circle cx="325" cy="50" r="22" fill="#2f8f57"/>
+    </svg>
+    <div id="river"></div>
+  </div>
+  <div id="sources"></div>
+  <div class="panel"><p id="feedback" aria-live="polite">Press start to begin.</p><button onclick="startGame()">Start / restart</button></div>
+</section>
+<section id="calc" class="reveal">
+  <h2>How much water do you use?</h2>
+  <div class="panel">
+    <label>Shower minutes per day <input id="shower" type="number" min="0" value="10"></label>
+    <label>Open tap minutes per day <input id="tap" type="number" min="0" value="5"></label>
+    <button onclick="calculate()">Calculate</button>
+    <p id="result" aria-live="polite"></p>
+    <small>Assumed flow: shower 10 litres per minute, tap 6 litres per minute. Real flow differs.</small>
+  </div>
+</section>
+<section id="pledge" class="reveal">
+  <h2>Take the pledge</h2>
+  <form class="panel" onsubmit="return takePledge()">
+    <label>Your name <input id="name" type="text"></label>
+    <label>Your area <input id="area" type="text"></label>
+    <button type="submit">I pledge to save water</button>
+    <p id="message" aria-live="polite"></p>
+  </form>
+</section>
+<section id="report" class="reveal">
+  <h2>Report a water problem</h2>
+  <div class="panel">
+    <label>Problem <select id="issue"><option>Water leakage</option><option>Sewage overflow</option><option>No water supply</option><option>Garbage in drain</option></select></label>
+    <label>Street and landmark <input id="place" type="text" maxlength="120"></label>
+    <button onclick="getLocation()">📍 Add my location</button>
+    <p id="gpsStatus" aria-live="polite">Optional. Your location goes into the complaint text.</p>
+    <button onclick="makeReport()">Write my complaint</button>
+    <textarea id="draft" rows="4" readonly aria-label="Complaint text"></textarea>
+    <p>Copy the text, then send it at <a href="https://complain.kwsc.gos.pk">complain.kwsc.gos.pk</a> or call 1334. For garbage, contact your local council.</p>
+  </div>
+</section>
+<section id="admin">
+  <h2>Admin</h2>
+  <form id="loginForm" class="panel" onsubmit="return adminLogin()">
+    <label>Email <input id="adminEmail" type="email" required></label>
+    <label>Password <input id="adminPass" type="password" required></label>
+    <button type="submit">Sign in</button>
+    <p id="loginMsg" aria-live="polite"></p>
+  </form>
+  <div id="panel" class="panel">
+    <p id="stats"></p>
+    <h3>Pledges</h3><ul id="pledgeList"></ul>
+    <h3>Complaints</h3><ul id="reportList"></ul>
+    <label>Announcement <input id="noticeText" type="text" maxlength="120"></label>
+    <button onclick="publishNotice()">Show announcement</button> <button onclick="adminLogout()">Sign out</button>
+  </div>
+</section>
+</main>
+<footer>
+  <p>KWSC helpline: <strong>1334</strong></p>
+  <p>Sources: <a href="https://www.nation.com.pk/02-May-2026/karachi-water-crisis-worsens-shortages-stretch-second-week">The Nation, May 2026</a></p>
+</footer>
+<script src="admin.js"></script>
+<script src="script.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
